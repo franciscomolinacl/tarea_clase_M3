@@ -27,15 +27,19 @@ function iniciarAplicacion() {
 
         switch (opcion) {
             case "1":
+                realizarOperacion("suma");
                 break;
 
             case "2":
+                realizarOperacion("resta");
                 break;
 
             case "3":
+                realizarOperacion("multiplicacion");
                 break;
 
             case "4":
+                realizarOperacion("division");
                 break;
 
             case "5":
@@ -55,6 +59,90 @@ function iniciarAplicacion() {
                 break;
         }
     }
+}
+
+function pedirNumero(mensaje) {
+    let mensaje = "Por favor, ingrese un número.";
+    let numero = Number(prompt(mensaje));
+
+    while (isNaN(numero)) {
+        alert("Error: tenés que ingresar un número válido.");
+        numero = Number(prompt(mensaje));
+    }
+
+    return numero;
+}
+
+function sumar(a, b) {
+    return a + b;
+}
+
+function restar(a, b) {
+    return a - b;
+}
+
+function multiplicar(a, b) {
+    return a * b;
+}
+
+function dividir(a, b) {
+    if (b === 0) {
+        return "No se puede dividir por cero";
+    }
+
+    return a / b;
+}
+
+function guardarOperacion(tipo, numeroA, numeroB, resultado) {
+    const operacion = {
+        tipo: tipo,
+        numeroA: numeroA,
+        numeroB: numeroB,
+        resultado: resultado
+    };
+
+    historial.push(operacion);
+}
+
+function mostrarResultado(tipo, numeroA, numeroB, resultado) {
+    console.log("Operación:", tipo);
+    console.log("Primer número:", numeroA);
+    console.log("Segundo número:", numeroB);
+    console.log("Resultado:", resultado);
+
+    alert("El resultado es: " + resultado);
+}
+
+function realizarOperacion(tipo) {
+    const numeroA = pedirNumero("Ingresá el primer número:");
+    const numeroB = pedirNumero("Ingresá el segundo número:");
+
+    let resultado;
+
+    switch (tipo) {
+        case "suma":
+            resultado = sumar(numeroA, numeroB);
+            break;
+
+        case "resta":
+            resultado = restar(numeroA, numeroB);
+            break;
+
+        case "multiplicacion":
+            resultado = multiplicar(numeroA, numeroB);
+            break;
+
+        case "division":
+            resultado = dividir(numeroA, numeroB);
+            break;
+
+        default:
+            resultado = "Operación no válida";
+            break;
+    }
+
+    guardarOperacion(tipo, numeroA, numeroB, resultado);
+    mostrarResultado(tipo, numeroA, numeroB, resultado);
 }
 
 iniciarAplicacion();
