@@ -64,7 +64,6 @@ function iniciarAplicacion() {
 }
 
 function pedirNumero(mensaje) {
-    let mensaje = "Por favor, ingrese un número.";
     let numero = Number(prompt(mensaje));
 
     while (isNaN(numero)) {
@@ -168,6 +167,11 @@ function verHistorial() {
 }
 
 function filtrarHistorial() {
+        if (historial.length === 0) {
+        console.log("Todavía no hay operaciones en el historial.");
+        alert("Todavía no hay operaciones en el historial.");
+        return;
+    }
     const tipoBuscado = prompt(
         "¿Qué operación quieres buscar?\n" +
         "suma\n" +
@@ -192,5 +196,5 @@ function filtrarHistorial() {
         console.log(operacion);
     });
 }
-
+historial = [];
 iniciarAplicacion();
