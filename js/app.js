@@ -43,6 +43,7 @@ function iniciarAplicacion() {
                 break;
 
             case "5":
+                verHistorial();
                 break;
 
             case "6":
@@ -144,5 +145,27 @@ function realizarOperacion(tipo) {
     guardarOperacion(tipo, numeroA, numeroB, resultado);
     mostrarResultado(tipo, numeroA, numeroB, resultado);
 }
+
+function verHistorial() {
+    if (historial.length === 0) {
+        console.log("Todavía no hay operaciones en el historial.");
+        alert("Todavía no hay operaciones en el historial.");
+        return;
+    }
+
+    console.log("Historial de operaciones:");
+
+    for (let i = 0; i < historial.length; i++) {
+        console.log(
+            i + 1 + ". " +
+            historial[i].tipo + ": " +
+            historial[i].numeroA + " y " +
+            historial[i].numeroB + " = " +
+            historial[i].resultado
+        );
+    }
+}
+
+
 
 iniciarAplicacion();
