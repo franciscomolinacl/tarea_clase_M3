@@ -44,3 +44,13 @@ M3/
 │   └── app.js
 └── docs/
 ```
+
+## Anexos
+
+### Menú
+
+![Menú](./docs/caption-menu.png)
+
+### Consola
+
+![Consola](./docs/caption-console.png)
