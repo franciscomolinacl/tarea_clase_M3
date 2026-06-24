@@ -47,6 +47,7 @@ function iniciarAplicacion() {
                 break;
 
             case "6":
+                filtrarHistorial();
                 break;
 
             case "7":
@@ -166,6 +167,30 @@ function verHistorial() {
     }
 }
 
+function filtrarHistorial() {
+    const tipoBuscado = prompt(
+        "¿Qué operación quieres buscar?\n" +
+        "suma\n" +
+        "resta\n" +
+        "multiplicacion\n" +
+        "division"
+    );
 
+    const operacionesFiltradas = historial.filter(function (operacion) {
+        return operacion.tipo === tipoBuscado;
+    });
+
+    if (operacionesFiltradas.length === 0) {
+        console.log("No hay operaciones de tipo:", tipoBuscado);
+        alert("No hay operaciones de ese tipo.");
+        return;
+    }
+
+    console.log("Operaciones filtradas por:", tipoBuscado);
+
+    operacionesFiltradas.forEach(function (operacion) {
+        console.log(operacion);
+    });
+}
 
 iniciarAplicacion();
